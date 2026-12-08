@@ -1,0 +1,1725 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy 19th Anniversary, Mom & Dad ❤️</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <!-- Distinct Google Fonts for Each Page -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Lora:ital,wght@0,500;0,600;1,400&family=Montserrat:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Quicksand:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* =====================================================================
+       DISTINCT PAGE TYPOGRAPHY CLASSES
+    ===================================================================== */
+    .font-page-1 {
+      font-family: 'Times New Roman', 'Playfair Display', Georgia, serif;
+    }
+    .font-page-2-cursive {
+      font-family: 'Great Vibes', 'Dancing Script', cursive;
+    }
+    .font-page-2-sub {
+      font-family: 'Dancing Script', cursive;
+    }
+    .font-page-3-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+    .font-page-3-clean {
+      font-family: 'Montserrat', sans-serif;
+    }
+    .font-page-4-storybook {
+      font-family: 'Lora', Georgia, serif;
+    }
+    .font-page-4-rounded {
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    /* =====================================================================
+       BASE LAYOUT & RICH LAYERED BACKGROUNDS
+    ===================================================================== */
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-color: #2b121a;
+    }
+
+    .page-section {
+      min-height: 100vh;
+      width: 100%;
+      position: relative;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4.5rem 1.15rem 2.75rem;
+      overflow: hidden;
+    }
+
+    .page-section.active {
+      display: flex;
+      animation: pageRevealFade 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes pageRevealFade {
+      from {
+        opacity: 0;
+        transform: scale(0.985) translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    /* Page 1: Royal Ivory & Rose-Gold Candlelight Bokeh */
+    .bg-page-1 {
+      background:
+        radial-gradient(circle at 18% 20%, rgba(255, 214, 224, 0.85) 0%, transparent 45%),
+        radial-gradient(circle at 82% 18%, rgba(246, 211, 152, 0.65) 0%, transparent 48%),
+        radial-gradient(circle at 50% 85%, rgba(244, 172, 189, 0.55) 0%, transparent 55%),
+        linear-gradient(160deg, #fffaf4 0%, #fdecef 50%, #f9e4d4 100%);
+      color: #3d1c24;
+    }
+
+    /* Page 2: Deep Romantic Blush-Burgundy & Candlelight Gold */
+    .bg-page-2 {
+      background:
+        radial-gradient(circle at 50% 25%, rgba(244, 184, 96, 0.25) 0%, transparent 50%),
+        radial-gradient(circle at 15% 80%, rgba(225, 85, 118, 0.35) 0%, transparent 50%),
+        radial-gradient(circle at 85% 75%, rgba(255, 198, 128, 0.22) 0%, transparent 48%),
+        linear-gradient(170deg, #3b101d 0%, #5c192d 48%, #2d0b14 100%);
+      color: #fff7f2;
+    }
+
+    /* Page 3: Pearl Champagne & Dusty Rose Editorial */
+    .bg-page-3 {
+      background:
+        radial-gradient(circle at 12% 12%, rgba(235, 182, 193, 0.55) 0%, transparent 45%),
+        radial-gradient(circle at 88% 30%, rgba(228, 196, 144, 0.5) 0%, transparent 50%),
+        radial-gradient(circle at 35% 90%, rgba(245, 203, 212, 0.65) 0%, transparent 52%),
+        linear-gradient(155deg, #fdf7f2 0%, #f8e8ec 52%, #f4e2d3 100%);
+      color: #361b22;
+    }
+
+    /* Page 4: Twilight Rose & Golden Fairy-Light Grand Finale */
+    .bg-page-4 {
+      background:
+        radial-gradient(circle at 50% 18%, rgba(255, 212, 130, 0.32) 0%, transparent 48%),
+        radial-gradient(circle at 20% 65%, rgba(217, 78, 114, 0.38) 0%, transparent 52%),
+        radial-gradient(circle at 82% 72%, rgba(247, 178, 103, 0.28) 0%, transparent 50%),
+        linear-gradient(175deg, #280d18 0%, #4d172b 50%, #240b14 100%);
+      color: #fff9f5;
+    }
+
+    /* Subtle Filigree Pattern Overlay */
+    .filigree-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.16;
+      background-image:
+        radial-gradient(circle at 20px 20px, currentColor 1.2px, transparent 1.3px),
+        radial-gradient(circle at 60px 60px, currentColor 1px, transparent 1.1px);
+      background-size: 80px 80px;
+    }
+
+    /* Floating Ambient Bokeh Orbs */
+    .bokeh-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(28px);
+      pointer-events: none;
+      animation: bokehDrift 12s ease-in-out infinite alternate;
+    }
+
+    @keyframes bokehDrift {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(18px, -24px) scale(1.12); }
+    }
+
+    /* =====================================================================
+       CONTINUOUS FALLING SNOW, SPARKLES & FLOATING HEARTS (NO BUTTERFLIES!)
+    ===================================================================== */
+    @keyframes snowFall {
+      0% {
+        transform: translateY(-10vh) translateX(0px);
+        opacity: 0;
+      }
+      15% { opacity: 0.85; }
+      85% { opacity: 0.75; }
+      100% {
+        transform: translateY(108vh) translateX(24px);
+        opacity: 0;
+      }
+    }
+
+    @keyframes heartFloatUp {
+      0% {
+        transform: translateY(106vh) scale(0.75) rotate(-8deg);
+        opacity: 0;
+      }
+      20% { opacity: 0.75; }
+      80% { opacity: 0.6; }
+      100% {
+        transform: translateY(-12vh) scale(1.1) rotate(10deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes twinkleStar {
+      0%, 100% { opacity: 0.2; transform: scale(0.7); }
+      50% { opacity: 0.95; transform: scale(1.25); }
+    }
+
+    .ambient-snow {
+      position: fixed;
+      top: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 30%, rgba(255, 255, 255, 0.2) 100%);
+      pointer-events: none;
+      z-index: 15;
+      animation: snowFall linear infinite;
+    }
+
+    .ambient-heart {
+      position: fixed;
+      top: 0;
+      pointer-events: none;
+      z-index: 15;
+      animation: heartFloatUp linear infinite;
+    }
+
+    .ambient-sparkle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 15;
+      animation: twinkleStar ease-in-out infinite;
+    }
+
+    /* =====================================================================
+       TACTILE BUTTON BOUNCE & CLICK BURST PARTICLES
+    ===================================================================== */
+    .love-btn {
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease, filter 0.25s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+    .love-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+    }
+    .love-btn:active,
+    .love-btn.btn-bouncing {
+      animation: springBounce 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes springBounce {
+      0% { transform: scale(1); }
+      30% { transform: scale(0.88); }
+      65% { transform: scale(1.12); }
+      85% { transform: scale(0.97); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes clickPopParticle {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.4);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.25);
+      }
+    }
+
+    .click-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      animation: clickPopParticle 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* =====================================================================
+       CUSTOM PAGE TRANSITION OVERLAYS
+    ===================================================================== */
+    /* Transition 1 -> 2: Giant Expanding Glowing Heart Zoom */
+    #heart-transition-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    #heart-transition-overlay.active {
+      opacity: 1;
+    }
+
+    #giant-transition-heart {
+      width: 90px;
+      height: 90px;
+      transform: scale(0);
+      filter: drop-shadow(0 0 35px rgba(244, 63, 94, 0.85));
+    }
+
+    #heart-transition-overlay.active #giant-transition-heart {
+      animation: giantHeartZoom 1.25s cubic-bezier(0.34, 1.35, 0.64, 1) forwards;
+    }
+
+    @keyframes giantHeartZoom {
+      0% { transform: scale(0.1); opacity: 0.4; }
+      35% { transform: scale(1.35); opacity: 1; }
+      55% { transform: scale(1.15); opacity: 1; }
+      100% { transform: scale(32); opacity: 1; }
+    }
+
+    /* Transition 2 -> 3: Silk Rose-Gold Curtain Wipe */
+    #silk-curtain-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9000;
+      pointer-events: none;
+      display: flex;
+    }
+    .curtain-half {
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(135deg, #68182e 0%, #a8324e 50%, #d4af37 100%);
+      transition: transform 0.65s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+    .curtain-left { transform: translateX(-102%); border-right: 2px solid #f7d794; }
+    .curtain-right { transform: translateX(102%); border-left: 2px solid #f7d794; }
+    #silk-curtain-overlay.closing .curtain-left,
+    #silk-curtain-overlay.closing .curtain-right {
+      transform: translateX(0%);
+    }
+
+    /* Transition 3 -> 4: Golden Starlight Flash & Petal Swirl */
+    #starlight-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9000;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(circle at center, #fff7d6 0%, #f7b267 45%, #4d172b 100%);
+      transition: opacity 0.55s ease;
+    }
+    #starlight-overlay.active {
+      opacity: 1;
+    }
+
+    /* =====================================================================
+       PAGE 2: INTERACTIVE 3D GIFT BOX & POPPING PHOTOS
+    ===================================================================== */
+    @keyframes giftIdleWobble {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-2.5deg) scale(1.02); }
+      40% { transform: rotate(2.5deg) scale(1.02); }
+      60% { transform: rotate(-1.5deg) scale(1.01); }
+      80% { transform: rotate(1.5deg) scale(1.01); }
+    }
+
+    .gift-box-closed {
+      animation: giftIdleWobble 2.8s ease-in-out infinite;
+    }
+
+    .gift-lid {
+      transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.6s ease;
+      transform-origin: left bottom;
+    }
+
+    .gift-opened .gift-lid {
+      transform: translateY(-78px) translateX(-28px) rotate(-32deg);
+      opacity: 0.15;
+    }
+
+    @keyframes photoPopOut {
+      0% {
+        opacity: 0;
+        transform: translateY(70px) scale(0.35) rotate(0deg);
+      }
+      70% {
+        opacity: 1;
+        transform: translateY(-10px) scale(1.04) rotate(var(--rot));
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0px) scale(1) rotate(var(--rot));
+      }
+    }
+
+    .polaroid-pop {
+      animation: photoPopOut 0.85s cubic-bezier(0.34, 1.45, 0.64, 1) forwards;
+    }
+
+    /* =====================================================================
+       PAGE 4: TEDDY BEAR & MESSAGE IN A BOTTLE
+    ===================================================================== */
+    @keyframes teddyGentleSway {
+      0%, 100% { transform: rotate(-2deg) translateY(0); }
+      50% { transform: rotate(2deg) translateY(-5px); }
+    }
+    .teddy-sway {
+      animation: teddyGentleSway 3.5s ease-in-out infinite;
+      transform-origin: bottom center;
+    }
+
+    @keyframes bottleBob {
+      0%, 100% { transform: translateY(0px) rotate(-4deg); }
+      50% { transform: translateY(-7px) rotate(3deg); }
+    }
+    .bottle-bob {
+      animation: bottleBob 3.2s ease-in-out infinite;
+    }
+
+    .bottle-cork {
+      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.5s ease;
+    }
+    .bottle-uncorked .bottle-cork {
+      transform: translateY(-48px) translateX(26px) rotate(42deg);
+      opacity: 0;
+    }
+
+    @keyframes scrollUnroll {
+      0% {
+        opacity: 0;
+        transform: scaleY(0.15) translateY(-20px);
+      }
+      100% {
+        opacity: 1;
+        transform: scaleY(1) translateY(0);
+      }
+    }
+    .scroll-unroll {
+      transform-origin: top center;
+      animation: scrollUnroll 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================================================================
+       AMBIENT SNOW, FLOATING HEARTS & SPARKLES LAYER (ZERO BUTTERFLIES)
+  =================================================================== -->
+  <div id="ambient-effects-layer" aria-hidden="true"></div>
+
+  <!-- ===================================================================
+       CUSTOM TRANSITION OVERLAYS
+  =================================================================== -->
+  <!-- 1. Giant Expanding Heart Overlay -->
+  <div id="heart-transition-overlay" aria-hidden="true">
+    <svg id="giant-transition-heart" viewBox="0 0 100 100">
+      <defs>
+        <radialGradient id="heartZoomGrad" cx="40%" cy="35%" r="65%">
+          <stop offset="0%" stop-color="#ff8fa3" />
+          <stop offset="55%" stop-color="#e11d48" />
+          <stop offset="100%" stop-color="#881337" />
+        </radialGradient>
+      </defs>
+      <path
+        fill="url(#heartZoomGrad)"
+        d="M50 88.9C50 88.9 10 63.4 10 34.5C10 20.5 21 10 34 10C41.8 10 47.7 13.8 50 18.7C52.3 13.8 58.2 10 66 10C79 10 90 20.5 90 34.5C90 63.4 50 88.9 50 88.9Z"
+      />
+    </svg>
+  </div>
+
+  <!-- 2. Silk Curtain Overlay -->
+  <div id="silk-curtain-overlay" aria-hidden="true">
+    <div class="curtain-half curtain-left"></div>
+    <div class="curtain-half curtain-right"></div>
+  </div>
+
+  <!-- 3. Starlight Glow Overlay -->
+  <div id="starlight-overlay" aria-hidden="true"></div>
+
+  <!-- ===================================================================
+       SUBTLE TOP MILESTONE CREST (SECRET TRIPLE-TAP TRIGGER FOR CREATOR)
+  =================================================================== -->
+  <header class="fixed top-0 left-0 right-0 z-40 px-4 py-3 flex items-center justify-between pointer-events-none">
+    <!-- Decorative 19th Anniversary Crest (Triple-tap to open hidden Creator Studio) -->
+    <button
+      id="secret-crest-trigger"
+      type="button"
+      aria-label="19th Anniversary Crest"
+      class="pointer-events-auto inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 backdrop-blur-md border border-amber-300/70 shadow-sm text-rose-900 text-xs font-semibold tracking-wider select-none"
+    >
+      <span class="text-rose-500">❤️</span>
+      <span id="top-crest-label">19TH ANNIVERSARY</span>
+      <span class="text-amber-500">✦</span>
+    </button>
+
+    <!-- Page Indicator Dots -->
+    <div class="pointer-events-auto flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/25 backdrop-blur-md border border-white/25">
+      <span id="dot-1" class="w-2.5 h-2.5 rounded-full bg-amber-300 transition-all"></span>
+      <span id="dot-2" class="w-2 h-2 rounded-full bg-white/45 transition-all"></span>
+      <span id="dot-3" class="w-2 h-2 rounded-full bg-white/45 transition-all"></span>
+      <span id="dot-4" class="w-2 h-2 rounded-full bg-white/45 transition-all"></span>
+    </div>
+  </header>
+
+  <!-- ===================================================================
+       PAGE 1: ENTRY PAGE (CLASSIC TIMES NEW ROMAN SERIF)
+  =================================================================== -->
+  <section id="page-1" class="page-section active bg-page-1 font-page-1">
+    <div class="filigree-overlay text-rose-400"></div>
+    <div class="bokeh-orb w-56 h-56 bg-rose-300/40 -top-10 -left-10"></div>
+    <div class="bokeh-orb w-64 h-64 bg-amber-200/50 bottom-10 -right-12" style="animation-delay: -4s;"></div>
+
+    <!-- Top Floating Micro-Notes so screen feels rich & warm -->
+    <div class="relative z-20 w-full max-w-lg flex flex-wrap items-center justify-center gap-2 mt-2">
+      <span class="px-3 py-1 rounded-full bg-white/75 border border-rose-200 text-rose-800 text-xs italic shadow-sm">
+        ✦ 19 Years of Love
+      </span>
+      <span class="px-3 py-1 rounded-full bg-white/75 border border-amber-200 text-amber-900 text-xs italic shadow-sm">
+        ♥ 6,935 Days of Smiles
+      </span>
+      <span class="px-3 py-1 rounded-full bg-white/75 border border-rose-200 text-rose-800 text-xs italic shadow-sm">
+        ✦ Forever & Always
+      </span>
+    </div>
+
+    <!-- Center Ornate Invitation Card -->
+    <div class="relative z-20 w-full max-w-md my-auto">
+      <div class="relative rounded-3xl bg-white/85 backdrop-blur-md border-2 border-amber-300/80 p-6 sm:p-9 shadow-[0_20px_55px_-15px_rgba(136,19,55,0.22)] text-center">
+        <!-- Inner double hairline border -->
+        <div class="rounded-2xl border border-rose-200/90 p-5 sm:p-7">
+          <!-- Gold Floral Crest Emblem -->
+          <div class="mx-auto mb-4 w-16 h-16 rounded-full bg-gradient-to-br from-rose-100 via-amber-50 to-rose-200 border-2 border-amber-400/80 flex flex-col items-center justify-center shadow-inner">
+            <span class="text-xl font-bold text-rose-700 leading-none">19</span>
+            <span class="text-[9px] uppercase tracking-[0.2em] text-amber-800 font-semibold mt-0.5">Years</span>
+          </div>
+
+          <p class="uppercase tracking-[0.25em] text-[11px] text-amber-800 font-semibold mb-2">
+            A Special Celebration Awaits
+          </p>
+
+          <h1 class="text-3xl sm:text-4xl font-bold text-rose-950 leading-snug">
+            Are You Ready to Celebrate <span id="p1-couple-title" class="italic text-rose-700">Mom & Dad</span>’s 19th Anniversary?
+          </h1>
+
+          <p class="mt-3.5 text-base sm:text-lg text-rose-900/80 italic leading-relaxed">
+            “Nineteen years ago, two hearts became one home—and every year since has been our greatest blessing.”
+          </p>
+
+          <!-- Playful Peek Bubble (Shown if Option 2 is clicked) -->
+          <div
+            id="peek-toast"
+            class="hidden mt-4 rounded-xl bg-amber-50 border border-amber-300 px-4 py-2.5 text-sm text-amber-950 italic shadow-sm"
+          >
+            ✨ Aww, we knew you couldn’t resist! Opening your 19th Anniversary surprise...
+          </div>
+
+          <!-- Two Interactive Options -->
+          <div class="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <button
+              id="btn-p1-yes"
+              type="button"
+              class="love-btn w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-gradient-to-r from-rose-600 via-rose-700 to-rose-800 text-white font-bold text-base shadow-lg shadow-rose-600/30 border border-amber-300/60"
+            >
+              <span>Yes, Open the Surprise!</span>
+              <span>❤️</span>
+            </button>
+
+            <button
+              id="btn-p1-peek"
+              type="button"
+              class="love-btn w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 py-3.5 rounded-full bg-gradient-to-r from-amber-100 to-rose-100 hover:from-amber-200 hover:to-rose-200 text-rose-900 font-bold text-base border border-amber-400/70 shadow-sm"
+            >
+              <span>Take a Peek Inside</span>
+              <span>✨</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Warm Micro-Quotes -->
+    <div class="relative z-20 text-center max-w-sm mx-auto mt-3">
+      <p class="text-xs sm:text-sm italic text-rose-900/75">
+        “Two souls with but a single thought, two hearts that beat as one.”
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       PAGE 2: WISHING & INTERACTIVE GIFT BOX PAGE (AESTHETIC CURSIVE)
+  =================================================================== -->
+  <section id="page-2" class="page-section bg-page-2">
+    <div class="filigree-overlay text-amber-200"></div>
+    <div class="bokeh-orb w-64 h-64 bg-rose-500/25 top-12 -left-12"></div>
+    <div class="bokeh-orb w-72 h-72 bg-amber-400/20 bottom-8 -right-12" style="animation-delay: -5s;"></div>
+
+    <!-- Top Floating Micro-Badges -->
+    <div class="relative z-20 flex flex-wrap justify-center gap-2 mt-1">
+      <span class="px-3 py-1 rounded-full bg-white/10 backdrop-blur-sm border border-amber-300/40 text-amber-200 text-xs font-page-2-sub text-base">
+        ✨ 19 Years of Pure Magic
+      </span>
+      <span class="px-3 py-1 rounded-full bg-white/10 backdrop-blur-sm border border-rose-300/40 text-rose-200 text-xs font-page-2-sub text-base">
+        ❤️ Made for Each Other
+      </span>
+    </div>
+
+    <!-- Main Cursive Wishing & Interactive Gift Box Stage -->
+    <div class="relative z-20 w-full max-w-xl mx-auto my-auto text-center px-2">
+      <p class="font-page-2-sub text-2xl sm:text-3xl text-amber-300 tracking-wide mb-1">
+        Celebrating Nineteen Wonderful Years
+      </p>
+      <h1 class="font-page-2-cursive text-5xl sm:text-6xl md:text-7xl text-white drop-shadow-[0_4px_18px_rgba(244,63,94,0.45)] leading-tight">
+        Happy 19th Anniversary,<br />
+        <span id="p2-couple-name" class="text-amber-200">Mom & Dad!</span>
+      </h1>
+
+      <p id="gift-instruction" class="mt-3 font-page-2-sub text-xl sm:text-2xl text-rose-100/95">
+        🎁 Tap the luxury gift box below to unwrap your memories!
+      </p>
+
+      <!-- Interactive Gift Box Illustration -->
+      <div class="mt-6 mb-4 flex flex-col items-center justify-center">
+        <div
+          id="interactive-gift-box"
+          role="button"
+          tabindex="0"
+          aria-label="Tap to open anniversary gift box"
+          class="love-btn gift-box-closed relative w-44 h-44 sm:w-52 sm:h-52 flex items-center justify-center cursor-pointer"
+        >
+          <!-- Glowing Aura Behind Gift Box -->
+          <div class="absolute inset-4 rounded-full bg-amber-300/25 blur-xl"></div>
+
+          <!-- Custom SVG Luxury Gift Box with Lid & Satin Ribbon -->
+          <svg viewBox="0 0 220 220" class="w-full h-full drop-shadow-[0_18px_28px_rgba(0,0,0,0.45)] overflow-visible">
+            <defs>
+              <linearGradient id="boxBodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#e11d48" />
+                <stop offset="100%" stop-color="#881337" />
+              </linearGradient>
+              <linearGradient id="goldRibbonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fef08a" />
+                <stop offset="50%" stop-color="#f59e0b" />
+                <stop offset="100%" stop-color="#b45309" />
+              </linearGradient>
+            </defs>
+
+            <!-- Box Base -->
+            <rect x="38" y="92" width="144" height="104" rx="14" fill="url(#boxBodyGrad)" stroke="#fda4af" stroke-width="2" />
+            <!-- Vertical Gold Ribbon on Base -->
+            <rect x="97" y="92" width="26" height="104" fill="url(#goldRibbonGrad)" />
+            <!-- Subtle Heart Tag on Box -->
+            <circle cx="144" cy="144" r="16" fill="#fff1f2" stroke="#f59e0b" stroke-width="2" />
+            <text x="144" y="149" text-anchor="middle" font-size="14" fill="#be123c" font-weight="bold">19</text>
+
+            <!-- Gift Lid + Bow Group (Animates upward when opened) -->
+            <g class="gift-lid">
+              <!-- Lid Box -->
+              <rect x="30" y="68" width="160" height="30" rx="9" fill="#be123c" stroke="#fde68a" stroke-width="2" />
+              <!-- Ribbon across Lid -->
+              <rect x="97" y="68" width="26" height="30" fill="url(#goldRibbonGrad)" />
+              <!-- Left Bow Loop -->
+              <path d="M110 68 C78 30, 52 54, 96 68 Z" fill="url(#goldRibbonGrad)" stroke="#fef3c7" stroke-width="1.5" />
+              <!-- Right Bow Loop -->
+              <path d="M110 68 C142 30, 168 54, 124 68 Z" fill="url(#goldRibbonGrad)" stroke="#fef3c7" stroke-width="1.5" />
+              <!-- Center Knot -->
+              <circle cx="110" cy="66" r="10" fill="#fde047" stroke="#b45309" stroke-width="2" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Popping Polaroid Photos Container (Revealed when Gift Box is Tapped!) -->
+        <div
+          id="popped-photos-fan"
+          class="hidden w-full max-w-lg mt-4 grid grid-cols-2 sm:grid-cols-3 gap-3 px-2"
+        ></div>
+      </div>
+
+      <!-- Continue to Page 3 Button -->
+      <div class="mt-4">
+        <button
+          id="btn-to-page-3"
+          type="button"
+          class="love-btn inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-amber-300 via-amber-400 to-rose-300 text-rose-950 font-page-2-sub font-bold text-2xl shadow-[0_12px_30px_rgba(251,191,36,0.35)] border border-white/70"
+        >
+          <span>Read Your Love Story</span>
+          <span>→</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Bottom Sweet Note -->
+    <p class="relative z-20 font-page-2-sub text-xl text-amber-200/90 text-center mt-2">
+      “Every picture tells a thousand moments of love...”
+    </p>
+  </section>
+
+  <!-- ===================================================================
+       PAGE 3: HEARTFELT MESSAGE & PHOTO GALLERY (MODERN EDITORIAL)
+  =================================================================== -->
+  <section id="page-3" class="page-section bg-page-3">
+    <div class="filigree-overlay text-rose-400"></div>
+    <div class="bokeh-orb w-64 h-64 bg-rose-300/35 top-16 -right-12"></div>
+    <div class="bokeh-orb w-60 h-60 bg-amber-300/30 bottom-16 -left-10" style="animation-delay: -3s;"></div>
+
+    <!-- Floating Micro-Quotes Framing the Page -->
+    <div class="relative z-20 w-full max-w-2xl flex flex-wrap justify-center gap-2 mt-1">
+      <span class="px-3 py-1 rounded-full bg-white/80 border border-rose-200 text-rose-900 font-page-3-clean text-[11px] font-medium tracking-wide">
+        Side by side through every season
+      </span>
+      <span class="px-3 py-1 rounded-full bg-white/80 border border-amber-300 text-amber-900 font-page-3-clean text-[11px] font-medium tracking-wide">
+        Our home’s strongest pillars
+      </span>
+      <span class="px-3 py-1 rounded-full bg-white/80 border border-rose-200 text-rose-900 font-page-3-clean text-[11px] font-medium tracking-wide">
+        19 years of grace & laughter
+      </span>
+    </div>
+
+    <!-- Editorial Tribute & Interactive Photo Carousel -->
+    <div class="relative z-20 w-full max-w-2xl mx-auto my-auto space-y-5 py-3">
+      <!-- Editorial Message Card -->
+      <article class="rounded-3xl bg-white/90 backdrop-blur-md border border-amber-300/80 p-6 sm:p-8 shadow-[0_18px_45px_-15px_rgba(88,28,45,0.16)]">
+        <div class="flex items-center justify-between border-b border-rose-100 pb-3 mb-4">
+          <span class="font-page-3-clean uppercase tracking-[0.22em] text-[10px] sm:text-xs font-semibold text-amber-800">
+            Nineteen Years of Togetherness
+          </span>
+          <span class="text-rose-500 text-base">♥ 19 ♥</span>
+        </div>
+
+        <h2 class="font-page-3-editorial text-3xl sm:text-4xl font-bold text-rose-950 leading-tight">
+          A Love Built on Patience, Warmth & Endless Devotion
+        </h2>
+
+        <p id="p3-tribute-text" class="mt-3.5 font-page-3-editorial text-xl sm:text-2xl text-rose-900/90 leading-relaxed">
+          For nineteen remarkable years, <strong class="font-semibold text-rose-800">Mom & Dad</strong>, you have shown what true partnership looks like. Through busy mornings, quiet evenings, big dreams, and everyday joys, your love has been the steady heartbeat of our family.
+        </p>
+
+        <div class="mt-4 grid grid-cols-3 gap-2 text-center pt-3 border-t border-rose-100">
+          <div class="rounded-2xl bg-rose-50/90 p-2.5">
+            <div class="font-page-3-editorial text-2xl font-bold text-rose-700">19</div>
+            <div class="font-page-3-clean text-[10px] uppercase tracking-wider text-rose-900/75">Years</div>
+          </div>
+          <div class="rounded-2xl bg-amber-50/90 p-2.5">
+            <div class="font-page-3-editorial text-2xl font-bold text-amber-800">228</div>
+            <div class="font-page-3-clean text-[10px] uppercase tracking-wider text-rose-900/75">Months</div>
+          </div>
+          <div class="rounded-2xl bg-rose-50/90 p-2.5">
+            <div class="font-page-3-editorial text-2xl font-bold text-rose-700">∞</div>
+            <div class="font-page-3-clean text-[10px] uppercase tracking-wider text-rose-900/75">Memories</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Interactive Photo Gallery Showcase -->
+      <div class="rounded-3xl bg-white/85 backdrop-blur-md border border-rose-200/90 p-5 sm:p-6 shadow-md">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-page-3-editorial text-2xl font-bold text-rose-950">Cherished Snapshots</h3>
+          <span id="gallery-counter" class="font-page-3-clean text-xs font-semibold text-rose-700 bg-rose-100 px-3 py-1 rounded-full">
+            1 / 3
+          </span>
+        </div>
+
+        <!-- Active Photo Frame -->
+        <div class="relative rounded-2xl overflow-hidden bg-gradient-to-br from-rose-100 via-amber-50 to-rose-200 border border-amber-300/70 aspect-[16/10] flex items-center justify-center shadow-inner">
+          <div id="gallery-stage" class="w-full h-full flex items-center justify-center"></div>
+        </div>
+
+        <div class="mt-3 flex items-center justify-between gap-2">
+          <button
+            id="gallery-prev-btn"
+            type="button"
+            class="love-btn px-4 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-900 font-page-3-clean text-xs font-semibold"
+          >
+            ← Prev
+          </button>
+          <p id="gallery-caption" class="font-page-3-editorial italic text-lg text-rose-900 text-center truncate px-2">
+            19 Years of Holding Hands
+          </p>
+          <button
+            id="gallery-next-btn"
+            type="button"
+            class="love-btn px-4 py-2 rounded-xl bg-rose-700 hover:bg-rose-800 text-white font-page-3-clean text-xs font-semibold"
+          >
+            Next →
+          </button>
+        </div>
+      </div>
+
+      <!-- Button to Page 4 -->
+      <div class="text-center pt-1">
+        <button
+          id="btn-to-page-4"
+          type="button"
+          class="love-btn inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-rose-700 via-rose-600 to-amber-600 text-white font-page-3-clean font-semibold text-sm sm:text-base shadow-lg shadow-rose-700/25"
+        >
+          <span>One Last Surprise</span>
+          <span>✨</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="h-2"></div>
+  </section>
+
+  <!-- ===================================================================
+       PAGE 4: GRAND FINALE — TEDDY BEAR, MESSAGE IN A BOTTLE & CHILD'S TOUCH
+  =================================================================== -->
+  <section id="page-4" class="page-section bg-page-4 font-page-4-storybook">
+    <div class="filigree-overlay text-amber-200"></div>
+    <div class="bokeh-orb w-64 h-64 bg-amber-400/25 top-10 left-4"></div>
+    <div class="bokeh-orb w-72 h-72 bg-rose-500/30 bottom-10 right-2" style="animation-delay: -6s;"></div>
+
+    <!-- Top Finale Header -->
+    <div class="relative z-20 text-center max-w-lg mx-auto mt-1">
+      <span class="inline-block px-3.5 py-1 rounded-full bg-amber-400/20 border border-amber-300/50 text-amber-200 font-page-4-rounded text-xs font-bold tracking-wider uppercase mb-2">
+        ✨ With All My Heart ✨
+      </span>
+      <h1 class="text-3xl sm:text-5xl font-bold text-white leading-tight drop-shadow">
+        Happy 19th Anniversary,<br />
+        <span id="p4-couple-name" class="text-amber-300">Mom & Dad</span> ❤️
+      </h1>
+    </div>
+
+    <!-- Center Cute Plush Teddy Bear + Interactive Corked Wish Bottle -->
+    <div class="relative z-20 w-full max-w-xl mx-auto my-auto py-3">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 items-center">
+
+        <!-- Cute Plush Teddy Bear Holding a Glowing "19" Heart -->
+        <div class="flex flex-col items-center justify-center rounded-3xl bg-white/10 backdrop-blur-md border border-white/20 p-5 text-center shadow-lg">
+          <div class="teddy-sway w-40 h-40 sm:w-44 sm:h-44">
+            <svg viewBox="0 0 220 220" class="w-full h-full drop-shadow-[0_12px_20px_rgba(0,0,0,0.4)]">
+              <!-- Ears -->
+              <circle cx="66" cy="56" r="24" fill="#b47b56" />
+              <circle cx="66" cy="56" r="13" fill="#e6b89c" />
+              <circle cx="154" cy="56" r="24" fill="#b47b56" />
+              <circle cx="154" cy="56" r="13" fill="#e6b89c" />
+
+              <!-- Head -->
+              <ellipse cx="110" cy="84" rx="48" ry="42" fill="#c68b63" />
+              <!-- Muzzle -->
+              <ellipse cx="110" cy="96" rx="22" ry="16" fill="#f3d5c0" />
+              <!-- Nose & Smile -->
+              <ellipse cx="110" cy="90" rx="7" ry="5" fill="#4a2511" />
+              <path d="M102 101 Q110 108 118 101" stroke="#4a2511" stroke-width="2.5" fill="none" stroke-linecap="round" />
+              <!-- Eyes & Rosy Cheeks -->
+              <circle cx="92" cy="78" r="4.5" fill="#2b1409" />
+              <circle cx="93.5" cy="76.5" r="1.5" fill="#ffffff" />
+              <circle cx="128" cy="78" r="4.5" fill="#2b1409" />
+              <circle cx="129.5" cy="76.5" r="1.5" fill="#ffffff" />
+              <ellipse cx="83" cy="89" rx="7" ry="4" fill="#fb7185" opacity="0.55" />
+              <ellipse cx="137" cy="89" rx="7" ry="4" fill="#fb7185" opacity="0.55" />
+
+              <!-- Body & Feet -->
+              <ellipse cx="110" cy="154" rx="46" ry="44" fill="#b47b56" />
+              <ellipse cx="76" cy="188" rx="18" ry="14" fill="#c68b63" />
+              <ellipse cx="76" cy="188" rx="10" ry="8" fill="#e6b89c" />
+              <ellipse cx="144" cy="188" rx="18" ry="14" fill="#c68b63" />
+              <ellipse cx="144" cy="188" rx="10" ry="8" fill="#e6b89c" />
+
+              <!-- Glowing Heart Held in Center -->
+              <path
+                d="M110 176 C110 176 74 152 74 128 C74 116 84 108 95 108 C102 108 107 112 110 116 C113 112 118 108 125 108 C136 108 146 116 146 128 C146 152 110 176 110 176 Z"
+                fill="#f43f5e"
+                stroke="#fde68a"
+                stroke-width="2.5"
+              />
+              <text x="110" y="143" text-anchor="middle" font-size="18" fill="#ffffff" font-weight="bold">19</text>
+
+              <!-- Hugging Paws -->
+              <ellipse cx="72" cy="142" rx="15" ry="12" fill="#c68b63" />
+              <ellipse cx="148" cy="142" rx="15" ry="12" fill="#c68b63" />
+            </svg>
+          </div>
+          <p class="mt-2 font-page-4-rounded text-sm font-semibold text-amber-200">
+            Sending a giant warm hug for 19 years of love! 🧸❤️
+          </p>
+        </div>
+
+        <!-- Interactive Corked Glass Message-in-a-Bottle (NO Wine Glasses!) -->
+        <div class="flex flex-col items-center justify-center rounded-3xl bg-white/10 backdrop-blur-md border border-amber-300/40 p-5 text-center shadow-lg">
+          <div
+            id="wish-bottle-trigger"
+            role="button"
+            tabindex="0"
+            aria-label="Tap to uncork the wish bottle"
+            class="love-btn bottle-bob relative w-36 h-40 sm:w-40 sm:h-44 flex items-center justify-center cursor-pointer"
+          >
+            <svg viewBox="0 0 180 210" class="w-full h-full drop-shadow-[0_14px_24px_rgba(251,191,36,0.35)] overflow-visible">
+              <defs>
+                <linearGradient id="glassBottleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.65" />
+                  <stop offset="50%" stop-color="#bae6fd" stop-opacity="0.3" />
+                  <stop offset="100%" stop-color="#fde68a" stop-opacity="0.55" />
+                </linearGradient>
+              </defs>
+
+              <!-- Cork Stopper -->
+              <g class="bottle-cork">
+                <path d="M77 20 L103 20 L100 42 L80 42 Z" fill="#d97706" stroke="#fef3c7" stroke-width="1.5" />
+              </g>
+
+              <!-- Bottle Neck & Glass Body -->
+              <path
+                d="M78 40 L102 40 L102 68 C126 76 136 96 136 124 L136 174 C136 188 124 196 110 196 L70 196 C56 196 44 188 44 174 L44 124 C44 96 54 76 78 68 Z"
+                fill="url(#glassBottleGrad)"
+                stroke="#ffffff"
+                stroke-width="2.5"
+              />
+
+              <!-- Rolled Parchment Scroll Inside Bottle -->
+              <rect x="74" y="102" width="32" height="72" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" transform="rotate(-12 90 138)" />
+              <!-- Red Ribbon Tied Around Scroll -->
+              <rect x="73" y="133" width="34" height="7" fill="#e11d48" transform="rotate(-12 90 138)" />
+
+              <!-- Tiny Floating Hearts Inside Bottle -->
+              <text x="64" y="116" font-size="13" fill="#fb7185">♥</text>
+              <text x="112" y="156" font-size="14" fill="#fde047">✦</text>
+              <text x="108" y="112" font-size="11" fill="#fda4af">♥</text>
+            </svg>
+          </div>
+
+          <p id="bottle-prompt" class="mt-2 font-page-4-rounded text-sm font-bold text-amber-200">
+            💌 Tap the Wish Bottle to open a personal note!
+          </p>
+        </div>
+      </div>
+
+      <!-- Unrolled Personal Note from Child (THE ONLY PAGE WITH CHILD'S PERSONAL TOUCH) -->
+      <div
+        id="child-scroll-card"
+        class="hidden scroll-unroll mt-5 rounded-3xl bg-gradient-to-br from-amber-50 via-rose-50 to-amber-100 text-rose-950 border-2 border-amber-400 p-6 sm:p-8 shadow-[0_20px_50px_rgba(0,0,0,0.45)]"
+      >
+        <div class="flex items-center justify-between border-b border-amber-300/80 pb-2.5 mb-3">
+          <span class="font-page-4-rounded uppercase tracking-widest text-xs font-bold text-rose-700">
+            A Note From Your Biggest Fan ❤️
+          </span>
+          <span class="text-lg">📜</span>
+        </div>
+
+        <p id="p4-child-message" class="text-base sm:text-lg leading-relaxed italic text-rose-950">
+          “Dear Mom & Dad, thank you for showing me every single day what unconditional love, kindness, and togetherness truly mean. Watching the two of you laugh and stand by each other for 19 years is the greatest inspiration of my life. Happy 19th Anniversary!”
+        </p>
+
+        <p id="p4-child-signature" class="mt-4 text-right font-bold text-lg text-rose-800">
+          — With endless love, Your Child ❤️
+        </p>
+      </div>
+
+      <!-- Bottom Finale Action Buttons -->
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+        <button
+          id="btn-replay-celebration"
+          type="button"
+          class="love-btn inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-gradient-to-r from-amber-400 via-rose-500 to-rose-600 text-white font-page-4-rounded font-bold text-sm sm:text-base shadow-lg shadow-rose-600/35 border border-amber-200/70"
+        >
+          <span>Shower Hearts & Confetti</span>
+          <span>🎉</span>
+        </button>
+
+        <button
+          id="btn-restart-journey"
+          type="button"
+          class="love-btn inline-flex items-center gap-1.5 px-5 py-3.5 rounded-full bg-white/15 hover:bg-white/25 text-amber-100 font-page-4-rounded font-semibold text-sm border border-white/25"
+        >
+          <span>↺ Replay From Start</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Discreet Footer with Hidden Low-Opacity Creator Setup Trigger (Hides completely when Locked for Parents) -->
+    <footer class="relative z-30 w-full max-w-xl mx-auto pt-3 flex items-center justify-between text-[11px] text-rose-200/50">
+      <span>19 Years of Love & Blessing ♥</span>
+      <button
+        id="footer-creator-btn"
+        type="button"
+        title="Behind-the-scenes setup (Hidden when locked)"
+        class="opacity-25 hover:opacity-80 transition px-2 py-1 rounded text-amber-200"
+      >
+        ⚙ Creator Setup
+      </button>
+    </footer>
+  </section>
+
+  <!-- ===================================================================
+       BEHIND-THE-SCENES CREATOR STUDIO MODAL (HIDDEN FROM PARENTS)
+       Triggered by: Triple-tapping top "19TH ANNIVERSARY" crest,
+       pressing Shift+E, visiting ?edit=1, or footer setup before locking.
+  =================================================================== -->
+  <div
+    id="creator-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="creator-modal-title"
+    class="hidden fixed inset-0 z-[9500] bg-black/75 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4"
+  >
+    <div class="w-full max-w-xl rounded-t-3xl sm:rounded-3xl bg-rose-950 text-rose-50 border border-amber-400/50 p-5 sm:p-7 max-h-[92vh] overflow-y-auto shadow-2xl">
+      <div class="flex items-start justify-between pb-3 border-b border-white/15">
+        <div>
+          <span class="text-[10px] uppercase tracking-widest text-amber-300 font-bold">
+            Behind-The-Scenes Setup
+          </span>
+          <h3 id="creator-modal-title" class="text-xl sm:text-2xl font-bold text-white">
+            Prepare Surprise for Mom & Dad
+          </h3>
+          <p class="text-xs text-rose-200/80 mt-0.5">
+            Upload photos, customize notes, and lock before sending! (Tip: Triple-tap the top “19TH ANNIVERSARY” badge anytime to reopen.)
+          </p>
+        </div>
+        <button
+          id="close-creator-btn"
+          type="button"
+          class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="mt-4 space-y-4">
+        <!-- Photo Uploader -->
+        <div class="rounded-2xl bg-white/5 border border-amber-300/30 p-4">
+          <div class="flex items-center justify-between mb-2">
+            <label class="text-xs font-bold uppercase tracking-wider text-amber-300">
+              1. Mom & Dad’s Photos (Gift Box & Gallery)
+            </label>
+            <button
+              id="clear-photos-btn"
+              type="button"
+              class="text-[11px] text-rose-300 hover:underline"
+            >
+              Reset Default Frames
+            </button>
+          </div>
+
+          <input
+            id="photo-file-input"
+            type="file"
+            accept="image/*"
+            multiple
+            class="block w-full text-xs text-rose-100 file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-amber-400 file:text-rose-950 hover:file:bg-amber-300 cursor-pointer"
+          />
+          <p class="text-[11px] text-rose-200/75 mt-1.5">
+            Select 1–6 photos from your phone or computer. They pop out of the gift box on Page 2 and appear in the Page 3 gallery!
+          </p>
+
+          <!-- Preview Thumbnails -->
+          <div id="creator-photo-previews" class="mt-3 grid grid-cols-3 gap-2"></div>
+        </div>
+
+        <!-- Names & Child's Final Page Note -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-amber-300 mb-1">
+              Parents’ Title
+            </label>
+            <input
+              id="edit-couple-name"
+              type="text"
+              placeholder="Mom & Dad"
+              class="w-full rounded-xl bg-white/10 border border-white/20 px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-400"
+            />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-amber-300 mb-1">
+              Your Signature (Page 4 Only)
+            </label>
+            <input
+              id="edit-child-signature"
+              type="text"
+              placeholder="— With endless love, Your Child ❤️"
+              class="w-full rounded-xl bg-white/10 border border-white/20 px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-400"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-amber-300 mb-1">
+            Your Personal Message Inside the Bottle (Page 4)
+          </label>
+          <textarea
+            id="edit-child-message"
+            rows="3"
+            class="w-full rounded-xl bg-white/10 border border-white/20 px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-400"
+          ></textarea>
+        </div>
+
+        <!-- Lock for Parents Toggle -->
+        <label class="flex items-center justify-between rounded-2xl bg-amber-400/15 border border-amber-400/40 p-3.5 cursor-pointer">
+          <div>
+            <span class="block text-sm font-bold text-amber-200">Lock for Parents (Hide Footer Setup)</span>
+            <span class="block text-[11px] text-rose-100/80">
+              Hides the footer button completely so parents never see edit tools.
+            </span>
+          </div>
+          <input id="toggle-lock-parents" type="checkbox" class="w-5 h-5 accent-amber-400" />
+        </label>
+
+        <!-- Action Buttons: Save & Export Ready-to-Share Standalone HTML -->
+        <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-2.5">
+          <button
+            id="download-standalone-btn"
+            type="button"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-amber-300/50 text-amber-200 text-xs font-bold transition"
+          >
+            <span>⬇ Download Ready-to-Share HTML</span>
+          </button>
+
+          <button
+            id="save-creator-btn"
+            type="button"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-6 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-rose-500 text-rose-950 font-bold text-sm shadow-lg transition"
+          >
+            <span>Save & Preview Surprise ✨</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       EMBEDDED DEFAULT STATE (UPDATED AUTOMATICALLY IF EXPORTED)
+  =================================================================== -->
+  <script id="embedded-anniversary-data" type="application/json">
+    null
+  </script>
+
+  <!-- ===================================================================
+       MAIN INTERACTIVE SCRIPT
+  =================================================================== -->
+  <script>
+    (function () {
+      // Illustrated Romantic Memory Placeholders (Used when no photos uploaded yet)
+      const DEFAULT_MEMORIES = [
+        {
+          type: 'illustrated',
+          caption: '19 Years of Holding Hands ❤️',
+          bg: 'linear-gradient(135deg, #ffe4e6 0%, #fef3c7 100%)',
+          icon: '💑',
+          subtitle: 'Chapter 1 • Where Forever Began',
+        },
+        {
+          type: 'illustrated',
+          caption: 'Building a Home Filled with Warmth 🏡',
+          bg: 'linear-gradient(135deg, #fef3c7 0%, #fce7f3 100%)',
+          icon: '🌸',
+          subtitle: 'Chapter 2 • Every Season Together',
+        },
+        {
+          type: 'illustrated',
+          caption: '19 Years & Still Smiling Like Day One ✨',
+          bg: 'linear-gradient(135deg, #fce7f3 0%, #ffedd5 100%)',
+          icon: '💖',
+          subtitle: 'Chapter 3 • Our Greatest Inspiration',
+        },
+      ];
+
+      const DEFAULT_STATE = {
+        coupleName: 'Mom & Dad',
+        childMessage:
+          '“Dear Mom & Dad, thank you for showing me every single day what unconditional love, kindness, and togetherness truly mean. Watching the two of you laugh and stand by each other for 19 years is the greatest inspiration of my life. Happy 19th Anniversary!”',
+        childSignature: '— With endless love, Your Child ❤️',
+        photos: [], // Array of { dataUrl, caption }
+        lockedForParents: false,
+      };
+
+      let state = loadInitialState();
+      let currentPage = 1;
+      let galleryIndex = 0;
+      let isGiftOpened = false;
+      let isBottleUncorked = false;
+
+      // Load state from embedded JSON (if exported), then localStorage
+      function loadInitialState() {
+        let base = { ...DEFAULT_STATE };
+        try {
+          const embeddedEl = document.getElementById('embedded-anniversary-data');
+          if (embeddedEl && embeddedEl.textContent.trim() !== 'null') {
+            const parsedEmbedded = JSON.parse(embeddedEl.textContent);
+            if (parsedEmbedded) base = { ...base, ...parsedEmbedded };
+          }
+        } catch (e) {}
+
+        try {
+          const saved = localStorage.getItem('mom_dad_19th_anniversary_v1');
+          if (saved) {
+            base = { ...base, ...JSON.parse(saved) };
+          }
+        } catch (e) {}
+        return base;
+      }
+
+      function persistState() {
+        try {
+          localStorage.setItem('mom_dad_19th_anniversary_v1', JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      // -----------------------------------------------------------------
+      // 1. Ambient Snow, Floating Hearts & Twinkling Sparkles (ZERO Butterflies)
+      // -----------------------------------------------------------------
+      function initAmbientEffects() {
+        const layer = document.getElementById('ambient-effects-layer');
+        layer.innerHTML = '';
+        const isMobile = window.innerWidth < 640;
+
+        // Gentle Falling Snowflakes
+        const snowCount = isMobile ? 22 : 36;
+        for (let i = 0; i < snowCount; i++) {
+          const flake = document.createElement('span');
+          flake.className = 'ambient-snow';
+          const size = 3 + Math.random() * 5;
+          flake.style.width = `${size}px`;
+          flake.style.height = `${size}px`;
+          flake.style.left = `${Math.random() * 100}%`;
+          flake.style.animationDuration = `${8 + Math.random() * 10}s`;
+          flake.style.animationDelay = `${-Math.random() * 14}s`;
+          layer.appendChild(flake);
+        }
+
+        // Rising Floating Hearts
+        const heartCount = isMobile ? 10 : 16;
+        const heartChars = ['❤️', '💖', '💕', '💗'];
+        for (let i = 0; i < heartCount; i++) {
+          const heart = document.createElement('span');
+          heart.className = 'ambient-heart select-none';
+          heart.textContent = heartChars[i % heartChars.length];
+          heart.style.left = `${Math.random() * 100}%`;
+          heart.style.fontSize = `${12 + Math.random() * 12}px`;
+          heart.style.animationDuration = `${11 + Math.random() * 11}s`;
+          heart.style.animationDelay = `${-Math.random() * 15}s`;
+          layer.appendChild(heart);
+        }
+
+        // Twinkling Gold Sparkles
+        const sparkleCount = isMobile ? 12 : 20;
+        for (let i = 0; i < sparkleCount; i++) {
+          const star = document.createElement('span');
+          star.className = 'ambient-sparkle select-none text-amber-300';
+          star.textContent = i % 2 === 0 ? '✦' : '✨';
+          star.style.left = `${Math.random() * 100}%`;
+          star.style.top = `${Math.random() * 100}%`;
+          star.style.fontSize = `${10 + Math.random() * 10}px`;
+          star.style.animationDuration = `${2.2 + Math.random() * 2.5}s`;
+          star.style.animationDelay = `${-Math.random() * 3}s`;
+          layer.appendChild(star);
+        }
+      }
+
+      // -----------------------------------------------------------------
+      // 2. Button Click Bounce + Sparkle & Rising Heart Burst Effect
+      // -----------------------------------------------------------------
+      function spawnButtonBurst(x, y) {
+        const symbols = ['❤️', '✨', '💖', '✦', '💕'];
+        for (let i = 0; i < 12; i++) {
+          const p = document.createElement('span');
+          p.className = 'click-particle select-none';
+          p.textContent = symbols[i % symbols.length];
+          p.style.left = `${x}px`;
+          p.style.top = `${y}px`;
+          p.style.fontSize = `${14 + Math.random() * 10}px`;
+
+          const angle = (Math.PI * 2 * i) / 12 + (Math.random() - 0.5) * 0.4;
+          const dist = 45 + Math.random() * 55;
+          const dx = Math.cos(angle) * dist;
+          const dy = Math.sin(angle) * dist - 28; // bias upward so hearts rise
+          p.style.setProperty('--dx', `${dx}px`);
+          p.style.setProperty('--dy', `${dy}px`);
+
+          document.body.appendChild(p);
+          setTimeout(() => p.remove(), 900);
+        }
+      }
+
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('.love-btn');
+        if (!btn) return;
+        btn.classList.remove('btn-bouncing');
+        void btn.offsetWidth;
+        btn.classList.add('btn-bouncing');
+
+        const rect = btn.getBoundingClientRect();
+        const cx = e.clientX || rect.left + rect.width / 2;
+        const cy = e.clientY || rect.top + rect.height / 2;
+        spawnButtonBurst(cx, cy);
+      });
+
+      function fireConfettiCelebration() {
+        if (typeof confetti !== 'function') return;
+        const colors = ['#f43f5e', '#fbbf24', '#fda4af', '#fff1f2', '#d97706'];
+        confetti({
+          particleCount: 70,
+          spread: 75,
+          origin: { y: 0.65 },
+          colors,
+        });
+      }
+
+      // -----------------------------------------------------------------
+      // 3. Unique Animated Page Transitions
+      // -----------------------------------------------------------------
+      function switchToPage(pageNum) {
+        document.querySelectorAll('.page-section').forEach((sec) => sec.classList.remove('active'));
+        document.getElementById(`page-${pageNum}`).classList.add('active');
+        currentPage = pageNum;
+        window.scrollTo({ top: 0, behavior: 'instant' });
+
+        // Update top indicator dots
+        for (let i = 1; i <= 4; i++) {
+          const dot = document.getElementById(`dot-${i}`);
+          if (i === pageNum) {
+            dot.className = 'w-3 h-3 rounded-full bg-amber-300 shadow transition-all';
+          } else {
+            dot.className = 'w-2 h-2 rounded-full bg-white/45 transition-all';
+          }
+        }
+      }
+
+      // Transition 1 -> 2: Giant Glowing Heart Pops Up & Expands Into Page 2
+      function transitionWithGiantHeart() {
+        const overlay = document.getElementById('heart-transition-overlay');
+        overlay.classList.remove('active');
+        void overlay.offsetWidth;
+        overlay.classList.add('active');
+        fireConfettiCelebration();
+
+        setTimeout(() => {
+          switchToPage(2);
+        }, 720);
+
+        setTimeout(() => {
+          overlay.classList.remove('active');
+        }, 1300);
+      }
+
+      // Transition 2 -> 3: Silk Rose-Gold Curtain Wipe
+      function transitionWithSilkCurtain() {
+        const curtain = document.getElementById('silk-curtain-overlay');
+        curtain.classList.add('closing');
+
+        setTimeout(() => {
+          switchToPage(3);
+          renderGallery();
+        }, 650);
+
+        setTimeout(() => {
+          curtain.classList.remove('closing');
+        }, 760);
+      }
+
+      // Transition 3 -> 4: Golden Starlight Flash into Grand Finale
+      function transitionWithStarlight() {
+        const starlight = document.getElementById('starlight-overlay');
+        starlight.classList.add('active');
+
+        setTimeout(() => {
+          switchToPage(4);
+          fireConfettiCelebration();
+        }, 520);
+
+        setTimeout(() => {
+          starlight.classList.remove('active');
+        }, 950);
+      }
+
+      // -----------------------------------------------------------------
+      // 4. Page 2 Gift Box Opening & Popping Polaroid Memories
+      // -----------------------------------------------------------------
+      function getActiveMemoryItems() {
+        if (state.photos && state.photos.length > 0) {
+          return state.photos.map((p, idx) => ({
+            type: 'photo',
+            src: p.dataUrl,
+            caption: p.caption || `Cherished Memory #${idx + 1} ❤️`,
+          }));
+        }
+        return DEFAULT_MEMORIES;
+      }
+
+      function handleOpenGiftBox() {
+        const box = document.getElementById('interactive-gift-box');
+        const fan = document.getElementById('popped-photos-fan');
+        const instruction = document.getElementById('gift-instruction');
+
+        if (!isGiftOpened) {
+          isGiftOpened = true;
+          box.classList.remove('gift-box-closed');
+          box.classList.add('gift-opened');
+          instruction.textContent = '✨ Surprise! Beautiful memories & hearts popped out of the box! ✨';
+          fireConfettiCelebration();
+
+          const items = getActiveMemoryItems().slice(0, 3);
+          const rotations = ['-3deg', '2deg', '-2deg'];
+          fan.innerHTML = items
+            .map((item, idx) => {
+              const rot = rotations[idx % rotations.length];
+              if (item.type === 'photo') {
+                return `
+                  <div class="polaroid-pop rounded-2xl bg-white p-2 pb-3 shadow-xl border border-amber-200 text-rose-950" style="--rot:${rot}; animation-delay:${idx * 140}ms;">
+                    <img src="${item.src}" alt="${escapeHtml(item.caption)}" class="w-full h-24 sm:h-28 object-cover rounded-xl" />
+                    <p class="mt-1.5 font-page-2-sub text-base font-bold text-rose-800 truncate px-1">${escapeHtml(item.caption)}</p>
+                  </div>
+                `;
+              }
+              return `
+                <div class="polaroid-pop rounded-2xl bg-white p-2.5 pb-3 shadow-xl border border-amber-200 text-rose-950" style="--rot:${rot}; animation-delay:${idx * 140}ms;">
+                  <div class="w-full h-24 sm:h-28 rounded-xl flex flex-col items-center justify-center p-2" style="background:${item.bg};">
+                    <span class="text-3xl">${item.icon}</span>
+                    <span class="text-[10px] font-sans font-semibold text-rose-800 mt-1">${item.subtitle}</span>
+                  </div>
+                  <p class="mt-1.5 font-page-2-sub text-base font-bold text-rose-800 truncate px-1">${escapeHtml(item.caption)}</p>
+                </div>
+              `;
+            })
+            .join('');
+
+          fan.classList.remove('hidden');
+        } else {
+          fireConfettiCelebration();
+        }
+      }
+
+      // -----------------------------------------------------------------
+      // 5. Page 3 Photo Gallery Renderer
+      // -----------------------------------------------------------------
+      function renderGallery() {
+        const items = getActiveMemoryItems();
+        if (galleryIndex >= items.length) galleryIndex = 0;
+        const current = items[galleryIndex];
+
+        const stage = document.getElementById('gallery-stage');
+        const counter = document.getElementById('gallery-counter');
+        const caption = document.getElementById('gallery-caption');
+
+        counter.textContent = `${galleryIndex + 1} / ${items.length}`;
+        caption.textContent = current.caption;
+
+        if (current.type === 'photo') {
+          stage.innerHTML = `<img src="${current.src}" alt="${escapeHtml(current.caption)}" class="w-full h-full object-cover" />`;
+        } else {
+          stage.innerHTML = `
+            <div class="w-full h-full flex flex-col items-center justify-center p-6 text-center" style="background:${current.bg};">
+              <span class="text-5xl mb-2">${current.icon}</span>
+              <p class="font-page-3-editorial text-2xl font-bold text-rose-950">${escapeHtml(current.caption)}</p>
+              <p class="font-page-3-clean text-xs text-rose-800/80 mt-1">${current.subtitle}</p>
+            </div>
+          `;
+        }
+      }
+
+      // -----------------------------------------------------------------
+      // 6. Page 4 Message-in-a-Bottle Uncorking
+      // -----------------------------------------------------------------
+      function handleUncorkBottle() {
+        const bottle = document.getElementById('wish-bottle-trigger');
+        const prompt = document.getElementById('bottle-prompt');
+        const scrollCard = document.getElementById('child-scroll-card');
+
+        if (!isBottleUncorked) {
+          isBottleUncorked = true;
+          bottle.classList.remove('bottle-bob');
+          bottle.classList.add('bottle-uncorked');
+          prompt.textContent = '📜 Scroll unrolled with love!';
+          scrollCard.classList.remove('hidden');
+          fireConfettiCelebration();
+        } else {
+          fireConfettiCelebration();
+        }
+      }
+
+      // -----------------------------------------------------------------
+      // 7. Apply State to DOM & Behind-the-Scenes Creator Mode
+      // -----------------------------------------------------------------
+      function applyStateToUI() {
+        const couple = state.coupleName || 'Mom & Dad';
+        document.getElementById('p1-couple-title').textContent = couple;
+        document.getElementById('p2-couple-name').textContent = `${couple}!`;
+        document.getElementById('p4-couple-name').textContent = couple;
+
+        document.getElementById('p3-tribute-text').innerHTML =
+          `For nineteen remarkable years, <strong class="font-semibold text-rose-800">${escapeHtml(
+            couple
+          )}</strong>, you have shown what true partnership looks like. Through busy mornings, quiet evenings, big dreams, and everyday joys, your love has been the steady heartbeat of our family.`;
+
+        document.getElementById('p4-child-message').textContent = state.childMessage;
+        document.getElementById('p4-child-signature').textContent = state.childSignature;
+
+        // Completely hide footer setup trigger if Locked for Parents
+        const footerBtn = document.getElementById('footer-creator-btn');
+        if (state.lockedForParents) {
+          footerBtn.classList.add('hidden');
+        } else {
+          footerBtn.classList.remove('hidden');
+        }
+
+        renderGallery();
+      }
+
+      function renderCreatorPhotoPreviews() {
+        const container = document.getElementById('creator-photo-previews');
+        if (!state.photos || state.photos.length === 0) {
+          container.innerHTML =
+            '<p class="col-span-3 text-[11px] text-rose-200/60 italic">No custom photos uploaded yet (using illustrated memory frames).</p>';
+          return;
+        }
+        container.innerHTML = state.photos
+          .map(
+            (p, idx) => `
+            <div class="relative rounded-xl overflow-hidden border border-white/20 bg-black/30">
+              <img src="${p.dataUrl}" alt="Uploaded ${idx + 1}" class="w-full h-20 object-cover" />
+              <button
+                type="button"
+                data-remove-idx="${idx}"
+                class="remove-photo-btn absolute top-1 right-1 w-6 h-6 rounded-full bg-rose-700 text-white text-xs font-bold flex items-center justify-center shadow"
+              >
+                ✕
+              </button>
+            </div>
+          `
+          )
+          .join('');
+      }
+
+      function openCreatorModal() {
+        document.getElementById('edit-couple-name').value = state.coupleName;
+        document.getElementById('edit-child-message').value = state.childMessage;
+        document.getElementById('edit-child-signature').value = state.childSignature;
+        document.getElementById('toggle-lock-parents').checked = !!state.lockedForParents;
+        renderCreatorPhotoPreviews();
+        document.getElementById('creator-modal').classList.remove('hidden');
+      }
+
+      function closeCreatorModal() {
+        document.getElementById('creator-modal').classList.add('hidden');
+      }
+
+      // Export a standalone HTML file with embedded photos so creator can send via WhatsApp/Drive/etc.
+      function downloadStandaloneHTML() {
+        const cloneDoc = document.documentElement.cloneNode(true);
+        const embeddedScript = cloneDoc.querySelector('#embedded-anniversary-data');
+        const exportState = { ...state, lockedForParents: true };
+        if (embeddedScript) {
+          embeddedScript.textContent = JSON.stringify(exportState);
+        }
+        const modalEl = cloneDoc.querySelector('#creator-modal');
+        if (modalEl) modalEl.classList.add('hidden');
+
+        const htmlContent = '<!DOCTYPE html>\n' + cloneDoc.outerHTML;
+        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Happy-19th-Anniversary-Mom-And-Dad.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // -----------------------------------------------------------------
+      // 8. Wire Up All Event Listeners
+      // -----------------------------------------------------------------
+      document.addEventListener('DOMContentLoaded', () => {
+        initAmbientEffects();
+        applyStateToUI();
+
+        // Check URL param ?edit=1 to auto-open Creator Mode
+        if (window.location.search.includes('edit=1')) {
+          openCreatorModal();
+        }
+
+        // Secret triple-tap trigger on top "19TH ANNIVERSARY" crest
+        let crestTapCount = 0;
+        let crestTapTimer = null;
+        document.getElementById('secret-crest-trigger').addEventListener('click', () => {
+          crestTapCount++;
+          clearTimeout(crestTapTimer);
+          if (crestTapCount >= 3) {
+            crestTapCount = 0;
+            openCreatorModal();
+          } else {
+            crestTapTimer = setTimeout(() => {
+              crestTapCount = 0;
+            }, 650);
+          }
+        });
+
+        // Keyboard shortcut Shift + E for Creator Mode
+        document.addEventListener('keydown', (e) => {
+          if (e.shiftKey && (e.key === 'E' || e.key === 'e')) {
+            openCreatorModal();
+          }
+        });
+
+        document.getElementById('footer-creator-btn').addEventListener('click', openCreatorModal);
+        document.getElementById('close-creator-btn').addEventListener('click', closeCreatorModal);
+
+        // Page 1 Two Options
+        document.getElementById('btn-p1-yes').addEventListener('click', () => {
+          transitionWithGiantHeart();
+        });
+
+        document.getElementById('btn-p1-peek').addEventListener('click', () => {
+          const toast = document.getElementById('peek-toast');
+          toast.classList.remove('hidden');
+          setTimeout(() => {
+            transitionWithGiantHeart();
+          }, 950);
+        });
+
+        // Page 2 Interactive Gift Box & Continue Button
+        const giftBox = document.getElementById('interactive-gift-box');
+        giftBox.addEventListener('click', handleOpenGiftBox);
+        giftBox.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            handleOpenGiftBox();
+          }
+        });
+
+        document.getElementById('btn-to-page-3').addEventListener('click', () => {
+          transitionWithSilkCurtain();
+        });
+
+        // Page 3 Gallery Controls & Continue Button
+        document.getElementById('gallery-prev-btn').addEventListener('click', () => {
+          const total = getActiveMemoryItems().length;
+          galleryIndex = (galleryIndex - 1 + total) % total;
+          renderGallery();
+        });
+
+        document.getElementById('gallery-next-btn').addEventListener('click', () => {
+          const total = getActiveMemoryItems().length;
+          galleryIndex = (galleryIndex + 1) % total;
+          renderGallery();
+        });
+
+        document.getElementById('btn-to-page-4').addEventListener('click', () => {
+          transitionWithStarlight();
+        });
+
+        // Page 4 Wish Bottle & Finale Actions
+        const bottle = document.getElementById('wish-bottle-trigger');
+        bottle.addEventListener('click', handleUncorkBottle);
+        bottle.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            handleUncorkBottle();
+          }
+        });
+
+        document.getElementById('btn-replay-celebration').addEventListener('click', () => {
+          fireConfettiCelebration();
+        });
+
+        document.getElementById('btn-restart-journey').addEventListener('click', () => {
+          isGiftOpened = false;
+          isBottleUncorked = false;
+          document.getElementById('interactive-gift-box').classList.remove('gift-opened');
+          document.getElementById('interactive-gift-box').classList.add('gift-box-closed');
+          document.getElementById('popped-photos-fan').classList.add('hidden');
+          document.getElementById('gift-instruction').textContent =
+            '🎁 Tap the luxury gift box below to unwrap your memories!';
+          document.getElementById('wish-bottle-trigger').classList.remove('bottle-uncorked');
+          document.getElementById('wish-bottle-trigger').classList.add('bottle-bob');
+          document.getElementById('child-scroll-card').classList.add('hidden');
+          document.getElementById('bottle-prompt').textContent =
+            '💌 Tap the Wish Bottle to open a personal note!';
+          document.getElementById('peek-toast').classList.add('hidden');
+          switchToPage(1);
+        });
+
+        // Creator Studio Photo Upload Handler (Resizes images for fast storage)
+        document.getElementById('photo-file-input').addEventListener('change', (e) => {
+          const files = Array.from(e.target.files || []).slice(0, 6);
+          files.forEach((file) => {
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+              const img = new Image();
+              img.onload = () => {
+                const canvas = document.createElement('canvas');
+                const maxW = 800;
+                const scale = Math.min(1, maxW / img.width);
+                canvas.width = img.width * scale;
+                canvas.height = img.height * scale;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                const compressedUrl = canvas.toDataURL('image/jpeg', 0.82);
+
+                state.photos.push({
+                  dataUrl: compressedUrl,
+                  caption: `19 Years of Love • Memory #${state.photos.length + 1} ❤️`,
+                });
+                persistState();
+                renderCreatorPhotoPreviews();
+                applyStateToUI();
+              };
+              img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+          });
+        });
+
+        document.getElementById('creator-photo-previews').addEventListener('click', (e) => {
+          const btn = e.target.closest('.remove-photo-btn');
+          if (!btn) return;
+          const idx = Number(btn.getAttribute('data-remove-idx'));
+          state.photos.splice(idx, 1);
+          persistState();
+          renderCreatorPhotoPreviews();
+          applyStateToUI();
+        });
+
+        document.getElementById('clear-photos-btn').addEventListener('click', () => {
+          state.photos = [];
+          persistState();
+          renderCreatorPhotoPreviews();
+          applyStateToUI();
+        });
+
+        document.getElementById('save-creator-btn').addEventListener('click', () => {
+          state.coupleName = document.getElementById('edit-couple-name').value.trim() || 'Mom & Dad';
+          state.childMessage = document.getElementById('edit-child-message').value.trim() || DEFAULT_STATE.childMessage;
+          state.childSignature = document.getElementById('edit-child-signature').value.trim() || DEFAULT_STATE.childSignature;
+          state.lockedForParents = document.getElementById('toggle-lock-parents').checked;
+          persistState();
+          applyStateToUI();
+          closeCreatorModal();
+          fireConfettiCelebration();
+        });
+
+        document.getElementById('download-standalone-btn').addEventListener('click', () => {
+          state.coupleName = document.getElementById('edit-couple-name').value.trim() || 'Mom & Dad';
+          state.childMessage = document.getElementById('edit-child-message').value.trim() || DEFAULT_STATE.childMessage;
+          state.childSignature = document.getElementById('edit-child-signature').value.trim() || DEFAULT_STATE.childSignature;
+          state.lockedForParents = true;
+          persistState();
+          applyStateToUI();
+          downloadStandaloneHTML();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
